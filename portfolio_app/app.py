@@ -323,7 +323,33 @@ if os.path.exists(_luka_video):
 if li_by_group.get("luka"):
     st.link_button("Or see it on LinkedIn →", li_by_group["luka"])
 
-# --- Analysis 5: Man City, two conceded goals that look alike ----------------
+# --- Analysis 5: Barça vs Fenerbahçe, EuroLeague round 14 (motion design) ----
+st.markdown(
+    '<div class="analysis-block">'
+    "<h3>Barça vs Fenerbahçe: one of these streaks had to end</h3>"
+    '<div class="analysis-score">EUROLEAGUE 2026-27 · ROUND 14 · PALAU BLAUGRANA · MOTION DESIGN BREAKDOWN</div>'
+    "<p>Before round 14 of the EuroLeague, Barça and Fenerbahçe were level at 8-5.</p>"
+    + bullets([
+        "Barça had won 5 of their 6 road games, but only 3 of their 7 at the Palau Blaugrana",
+        "Their last two home games were both lost by three points",
+        "Fenerbahçe had won only 1 of their 6 games away from Istanbul",
+        "They were coming off a loss to a Milano side that had won just two games all season",
+        "Barça's roster was hit hard by injuries and absences",
+        "On the other side, a few Fenerbahçe players made a huge impact, and not always the ones "
+        "you'd expect from the box score",
+    ])
+    + "<p>One of these streaks had to end. Three quarters told one story. The fourth told another.</p>"
+    '<span class="tag">Built in Python + Remotion · official EuroLeague play-by-play and shot data</span>'
+    "</div>",
+    unsafe_allow_html=True,
+)
+_fener_video = os.path.join(VIDEO_DIR, "fener-barca.mp4")
+if os.path.exists(_fener_video):
+    st.video(_fener_video)
+if li_by_group.get("fener"):
+    st.link_button("Or see it on LinkedIn →", li_by_group["fener"])
+
+# --- Analysis 6: Man City, two conceded goals that look alike ----------------
 st.markdown(
     '<div class="analysis-block">'
     "<h3>Manchester City: two goals that look alike</h3>"
@@ -544,6 +570,27 @@ with st.expander("NFL Madrid Game: Bengals 34, Falcons 17 (I was there)", expand
     render_carousel("madrid-game")
     if li_by_group.get("madrid"):
         st.link_button("See the post on LinkedIn →", li_by_group["madrid"])
+
+with st.expander("NBA 2026-27: the first 7 teams to 10 wins", expanded=False):
+    st.markdown(
+        '<div class="readme-box">'
+        "<p>Lakers, 76ers, Rockets, Spurs, Grizzlies, Timberwolves and Celtics: the first seven teams "
+        "to reach 10 wins this season. Do they win with their offense, their defense, or both?</p>"
+        '<div class="analysis-sub">Inside the carousel</div>'
+        + bullets([
+            "Where each team shoots from, and how they create their extra points",
+            "When the ball moves, quarter by quarter",
+            "Where each defense leaks, and their best and worst defenders",
+            "Bench depth, and which teams win more than their numbers say",
+        ], arrows=True)
+        + "<p>Built in my own NBA hub (Streamlit) from NBA.com data, every team compared with the "
+        "other six and the league average, every number checked against the box scores.</p>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
+    render_carousel("nba-contenders")
+    if li_by_group.get("nba-contenders"):
+        st.link_button("See the carousel on LinkedIn →", li_by_group["nba-contenders"])
 
 show_readme(
     "Volume vs. Elite Defenses",
